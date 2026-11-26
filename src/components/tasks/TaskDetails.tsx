@@ -37,6 +37,7 @@ export default function TaskDetails({
     const newTitle = e.target.value.trim();
     if (!newTitle) {
       e.target.value = task.title;
+      toast.error('Please enter a valid title.');
       return;
     }
     if (newTitle === task?.title) return;
@@ -143,10 +144,10 @@ export default function TaskDetails({
                   : task.description
               }
               onBlur={(e) => {
-                let newDescription = e.target.value || null;
+                const newDescription = e.target.value || null;
 
-                if (!newDescription) {
-                  newDescription = null;
+                if (newDescription === task.description) {
+                  return;
                 }
 
                 handleTaskUpdate(
@@ -180,7 +181,7 @@ export default function TaskDetails({
         <div className="bg-slate-lighter flex-1 p-7 flex flex-col gap-7 ">
           <div className="flex flex-col gap-5">
             <label htmlFor="status" className="font-bold text-xs">
-            STATUS
+              STATUS
             </label>
 
             <Select
