@@ -33,7 +33,6 @@ export default function TaskDetails({
   ];
 
   const { projectId } = useParams();
-  console.log(task);
   const handleTitleBlur = async (e: React.FocusEvent<HTMLInputElement>) => {
     const newTitle = e.target.value.trim();
     if (!newTitle) {
@@ -59,11 +58,11 @@ export default function TaskDetails({
   return (
     <>
       <ProjectMembersLoader projectId={projectId!} />
-      <form className="flex md:max-w-4xl w-full bg-white">
-        <div className="flex-2 p-7">
+      <form className="flex md:max-w-4xl w-full bg-white rounded-lg">
+        <div className="flex-2 w-full p-7">
           {/* MOBILE HEADER */}
           <div className="flex items-center justify-between mb-4 sm:hidden ">
-            <p className="text-primary font-bold w-19 text-center rounded h-5 bg-surface-high">
+            <p className="text-primary font-bold w-19 text-center rounded h-5 bg-surface-high  ">
               <p>{task.task_id}</p>
             </p>
 
@@ -76,7 +75,7 @@ export default function TaskDetails({
           </div>
 
           <div>
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2 mb-2">
               <p className="text-primary font-bold w-19 text-center rounded h-5 bg-surface-high">
                 {task.task_id}
               </p>
@@ -99,7 +98,7 @@ export default function TaskDetails({
             />
           </div>
 
-          <div className="mt-6 grid grid-cols-2 sm:hidden gap-3 max-sm:block">
+          <div className="mt-6 grid grid-cols-2 sm:hidden gap-3 max-sm:block ">
             {/* Assignee */}
             <div className="p-2 bg-surface-low flex flex-col gap-2">
               <p className="font-bold">Assignee</p>
@@ -134,7 +133,7 @@ export default function TaskDetails({
           </div>
 
           {/* DESCRIPTION (LAST in mobile) */}
-          <div className={`flex flex-col gap-4 max-sm:mt-6 mt-16`}>
+          <div className={`flex flex-col gap-4 max-sm:mt-6 mt-7 `}>
             <h3 className="font-bold text-secondary">Description</h3>
             <textarea
               className="px-2 py-2 font-bold text-slate-dark"
@@ -169,7 +168,7 @@ export default function TaskDetails({
             </div>
             <button
               onClick={() => setOpenModal(false)}
-              className="bg-surface-high w-18 h-9 cursor-pointer rounded"
+              className="bg-surface-high w-18 h-9 cursor-pointer rounded font-bold"
             >
               close
             </button>
@@ -178,10 +177,10 @@ export default function TaskDetails({
 
         {/* RIGHT SIDE */}
 
-        <div className="bg-slate-lighter flex-1 p-7 flex flex-col gap-7">
+        <div className="bg-slate-lighter flex-1 p-7 flex flex-col gap-7 ">
           <div className="flex flex-col gap-5">
-            <label htmlFor="status" className="font-bold">
-              Status
+            <label htmlFor="status" className="font-bold text-xs">
+            STATUS
             </label>
 
             <Select
@@ -198,11 +197,23 @@ export default function TaskDetails({
                   queryKey: ['tasks', projectId],
                 });
               }}
+              styles={{
+                singleValue: (base) => ({
+                  ...base,
+                  fontWeight: 'bold',
+                  fontSize: 'var(--text-xs)',
+                }),
+                option: (base) => ({
+                  ...base,
+                  fontWeight: 'bold',
+                  fontSize: 'var(--text-xs)',
+                }),
+              }}
             />
           </div>
 
           <div className="flex flex-col gap-4">
-            <p className="font-bold">Assignee</p>
+            <p className="font-bold text-xs">Assignee</p>
 
             <div className="flex items-center gap-3 bg-white p-2 rounded-lg">
               {!task.assignee?.id ? (
@@ -227,6 +238,16 @@ export default function TaskDetails({
                     border: 'none',
                     boxShadow: 'none',
                   }),
+                  singleValue: (base) => ({
+                    ...base,
+                    fontWeight: 'bold',
+                    fontSize: 'var(--text-xs)',
+                  }),
+                  option: (base) => ({
+                    ...base,
+                    fontWeight: 'bold',
+                    fontSize: 'var(--text-xs)',
+                  }),
                 }}
                 options={options}
                 value={options.find(
@@ -249,7 +270,7 @@ export default function TaskDetails({
           </div>
 
           <div className="flex flex-col gap-4">
-            <p>Reporter</p>
+            <p className="font-bold text-xs">Reporter</p>
             <div className="flex items-center gap-3">
               <div className="w-7 h-7 rounded-xl bg-surface-high flex items-center justify-center text-[11px] font-bold">
                 {getInitials(`${task?.created_by?.name || ''}`)}
@@ -262,7 +283,7 @@ export default function TaskDetails({
 
           <div className="flex flex-col gap-4">
             <div className="flex justify-between">
-              <p>Due Date</p>
+              <p className="font-bold text-xs">Due Date</p>
               <input
                 type="date"
                 defaultValue={task.due_date?.split('T')[0]}
@@ -274,7 +295,7 @@ export default function TaskDetails({
               />
             </div>
             <div className="flex justify-between">
-              <p>Created At</p>
+              <p className="font-bold text-xs">Created At</p>
               <p>{new Date(task.created_at).toDateString()}</p>
             </div>
           </div>

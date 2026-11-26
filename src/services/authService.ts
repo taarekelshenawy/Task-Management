@@ -53,7 +53,7 @@ export const loginFunction = async (
     if (error instanceof Error) {
       throw error;
     }
-    throw new Error('Unknown error');
+    throw new Error('Unknown error', { cause: error });
   }
 };
 
