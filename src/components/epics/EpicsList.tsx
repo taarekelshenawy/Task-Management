@@ -148,8 +148,14 @@ export default function EpicsList() {
   const pageItemsCount = end - start + 1;
 
   return (
-    <div className="p-7 flex flex-col gap-5">
-      <BreadCrumb
+    <div className="px-6 flex flex-col gap-5">
+    
+      {/* Loading */}
+      {loading ? (
+        <Skeleton count={3} />
+      ) : (
+        <>
+          <BreadCrumb
         items={[
           { label: 'PROJECTS', href: '/project' },
           { label: 'PROJECT Name', href: '/project' },
@@ -157,7 +163,7 @@ export default function EpicsList() {
         ]}
       />
 
-      <section className="max-sm:hidden flex justify-between items-center mt-7">
+      <section className="max-sm:hidden flex justify-between items-center mt-5">
         <div>
           <h1 className="text-4xl font-semibold text-slate-dark">
             Project Epics
@@ -179,11 +185,7 @@ export default function EpicsList() {
       {/* Error */}
       {error && <p className="text-center text-red-500">{error}</p>}
 
-      {/* Loading */}
-      {loading ? (
-        <Skeleton count={3} />
-      ) : (
-        <div className="grid grid-cols-2 gap-4 max-sm:grid-cols-1">
+         <div className="grid grid-cols-2 gap-4 max-sm:grid-cols-1">
           {epics.map((epic) => {
             return (
               <div
@@ -258,9 +260,8 @@ export default function EpicsList() {
             );
           })}
         </div>
-      )}
 
-      {/* Infinite scroll sentinel (mobile only) */}
+         {/* Infinite scroll sentinel (mobile only) */}
       {isMobile && currentPage < totalPages && (
         <div ref={loadMoreRef} className="h-1 sm:hidden" aria-hidden="true" />
       )}
@@ -280,6 +281,11 @@ export default function EpicsList() {
         setCurrentPage={setCurrentPage}
       />
       {openModal && <DetailsModal epicId={epicId} modalStatus={setOpenModal} />}
+        </>
+       
+      )}
+
+     
     </div>
   );
 }

@@ -63,7 +63,7 @@ export default function EditProject() {
     }
   };
   return (
-    <main className="p-7">
+    <main className="px-5">
       <BreadCrumb
         items={[
           { label: 'Projects', href: '/project' },

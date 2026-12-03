@@ -35,7 +35,7 @@ export default function ProjectMembers() {
   }, [projectId, dispatch]);
 
   return (
-    <div className="w-full p-7">
+    <div className="w-full px-5">
       <BreadCrumb
         items={[
           { label: 'PROJECTS', href: '/project' },

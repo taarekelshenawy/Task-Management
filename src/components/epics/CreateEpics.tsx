@@ -47,7 +47,7 @@ export default function Epics() {
     }
   };
   return (
-    <main className="p-7">
+    <main className="px-5">
       <FetchGuard projectId={projectId!} />
 
       <BreadCrumb

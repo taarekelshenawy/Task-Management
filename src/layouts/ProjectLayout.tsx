@@ -9,10 +9,9 @@ export default function ProjectLayout() {
     <div className="flex overflow-hidden">
       <Sidebar projectId={projectId} />
 
-      <div className="flex flex-col w-full overflow-hidden">
+      <div className="flex flex-col w-full overflow-hidden ">
         <ProjectHeader />
-
-        <Outlet />
+        <Outlet  />
       </div>
     </div>
   );

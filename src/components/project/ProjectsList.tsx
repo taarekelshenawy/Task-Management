@@ -132,7 +132,7 @@ export default function ProjectsList() {
   };
 
   return (
-    <div className="p-7 flex flex-col gap-12">
+    <div className="px-5 flex flex-col gap-12 ">
       {!loading && projects.length === 0 ? (
         <>
           <Emptystate
@@ -145,12 +145,12 @@ export default function ProjectsList() {
       ) : (
         <>
           {/* Header */}
-          <section className="max-sm:hidden flex justify-between items-center mt-7">
+          <section className="max-sm:hidden flex justify-between items-center ">
             <div>
-              <h1 className="text-4xl font-semibold text-slate-dark">
+              <h1 className="text-3xl font-semibold text-slate-dark">
                 Projects
               </h1>
-              <p className="font-medium text-secondary">
+              <p className="font-normal text-[16px] text-secondary">
                 Manage and curate your projects
               </p>
             </div>

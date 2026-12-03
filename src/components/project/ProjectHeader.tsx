@@ -31,7 +31,8 @@ export default function ProjectHeader() {
           </div>
         </div>
       ) : (
-        <div className="flex justify-end p-3">
+        <>
+         <div className="flex justify-end p-3 ">
           <div className="flex items-center gap-2">
             <div>
               <h2 className="font-bold">{user?.user_metadata.name}</h2>
@@ -44,7 +45,11 @@ export default function ProjectHeader() {
               <p>{userName}</p>
             </div>
           </div>
+       
         </div>
+       <hr className="my-4 border-t border-slate-900/15" />
+        </>
+       
       )}
     </div>
   );

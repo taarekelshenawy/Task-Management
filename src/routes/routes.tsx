@@ -47,7 +47,6 @@ const router = createBrowserRouter([
 
       // project actions
       { path: 'add', element: <AddProject /> },
-
       { path: ':projectId/edit', element: <EditPage /> },
       { path: ':projectId/members', element: <Members /> },
       { path: ':projectId/epics', element: <EpicsPage /> },

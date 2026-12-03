@@ -26,7 +26,7 @@ export default function TasksContent() {
     };
   }, []);
   return (
-    <div className="p-6">
+    <div className="px-6">
       <BreadCrumb
         items={[
           { label: 'Projects', href: '/project' },
