@@ -61,7 +61,7 @@ export default function TaskModal({
   }
 
   return (
-    <div className="z-50 px-6 py-4 flex flex-col justify-center items-center max-sm:justify-end max-sm:p-0 fixed top-0 inset-0 bg-black/35 ">
+    <div className="z-50 px-6 py-4  flex flex-col justify-center items-center   fixed top-0 inset-0 bg-black/35 ">
       <TaskDetails task={task} setTask={setTask} setOpenModal={setOpenModal} />
     </div>
   );

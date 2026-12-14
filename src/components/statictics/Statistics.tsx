@@ -149,7 +149,11 @@ export default function Statictics() {
           />
           <Select
             options={statisticStatusOptions}
-            defaultValue={statisticStatusOptions[0]}
+            value={
+              statisticStatusOptions.find(
+                (option) => option.value === selectedStatus,
+              ) || statisticStatusOptions[0]
+            }
             onChange={(selected) =>
               setSelectedStatus(
                 selected?.value === 'All Statuses'

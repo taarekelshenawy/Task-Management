@@ -2,7 +2,6 @@
 @import 'tailwindcss';
 @config "../tailwind.config.js";
 
-
 /* Css Vaiables */
 :root {
   --background: #f9f9ff;

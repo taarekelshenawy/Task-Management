@@ -60,10 +60,6 @@ export default function EpicsList() {
     return () => mediaQuery.removeEventListener('change', handleChange);
   }, []);
 
-  useEffect(() => {
-    console.log('searchValue:', searchValue);
-  }, [searchValue]);
-
   // ===== Infinite scroll (mobile only) =====
   useEffect(() => {
     if (!isMobile || !loadMoreRef.current) return;
@@ -149,13 +145,7 @@ export default function EpicsList() {
 
   return (
     <div className="px-6 flex flex-col gap-5">
-    
-      {/* Loading */}
-      {loading ? (
-        <Skeleton count={3} />
-      ) : (
-        <>
-          <BreadCrumb
+      <BreadCrumb
         items={[
           { label: 'PROJECTS', href: '/project' },
           { label: 'PROJECT Name', href: '/project' },
@@ -185,107 +175,115 @@ export default function EpicsList() {
       {/* Error */}
       {error && <p className="text-center text-red-500">{error}</p>}
 
-         <div className="grid grid-cols-2 gap-4 max-sm:grid-cols-1">
-          {epics.map((epic) => {
-            return (
-              <div
-                onClick={() => {
-                  return (setOpenModal(true), setEpicId(epic.id));
-                }}
-                key={epic.id}
-                className="border-l-4 border-darkGreen p-3.5 flex flex-col gap-4"
-                // className="bg-white cursor-pointer rounded-lg p-6 flex flex-col justify-between shadow-sm min-h-55"
-              >
-                {/* TOP */}
-                <div className="flex flex-col gap-4">
-                  <div className="flex justify-between items-center">
-                    <div className="w-17 h-6 bg-success flex justify-center items-center">
-                      <p className="font-bold text-[10px] text-success-text">
-                        {epic.epic_id}
-                      </p>
+      {/* Loading */}
+      {loading ? (
+        <Skeleton count={3} />
+      ) : (
+        <>
+          <div className="grid grid-cols-2 gap-4 max-sm:grid-cols-1">
+            {epics.map((epic) => {
+              return (
+                <div
+                  onClick={() => {
+                    return (setOpenModal(true), setEpicId(epic.id));
+                  }}
+                  key={epic.id}
+                  className="border-l-4 border-darkGreen p-3.5 flex flex-col gap-4"
+                  // className="bg-white cursor-pointer rounded-lg p-6 flex flex-col justify-between shadow-sm min-h-55"
+                >
+                  {/* TOP */}
+                  <div className="flex flex-col gap-4">
+                    <div className="flex justify-between items-center">
+                      <div className="w-17 h-6 bg-success flex justify-center items-center">
+                        <p className="font-bold text-[10px] text-success-text">
+                          {epic.epic_id}
+                        </p>
+                      </div>
+
+                      <div>
+                        <img src={dropDown} alt="dropdownIcon"></img>
+                      </div>
                     </div>
 
                     <div>
-                      <img src={dropDown} alt="dropdownIcon"></img>
-                    </div>
-                  </div>
+                      <h2 className="font-semibold text-xl">{epic.title}</h2>
 
-                  <div>
-                    <h2 className="font-semibold text-xl">{epic.title}</h2>
-
-                    {epic.description && (
-                      <p className="text-sm text-secondary/80 mt-1">
-                        {epic.description}
-                      </p>
-                    )}
-                  </div>
-
-                  <div className="flex gap-4 items-center">
-                    <div className="w-10 h-10 rounded-xl bg-mint-green flex justify-center items-center">
-                      <p className="text-success-text font-bold">
-                        {getInitials(epic.assignee.name)}
-                      </p>
+                      {epic.description && (
+                        <p className="text-sm text-secondary/80 mt-1">
+                          {epic.description}
+                        </p>
+                      )}
                     </div>
 
-                    <div className="flex flex-col">
-                      <p className="text-[12px]">Assignee</p>
-                      <p className="font-semibold text-sm">
-                        {epic.assignee.name}
-                      </p>
-                    </div>
-                  </div>
+                    <div className="flex gap-4 items-center">
+                      <div className="w-10 h-10 rounded-xl bg-mint-green flex justify-center items-center">
+                        <p className="text-success-text font-bold">
+                          {getInitials(epic.assignee.name)}
+                        </p>
+                      </div>
 
-                  <div className="flex justify-between items-center">
-                    <div className="flex gap-2 items-center">
-                      <img src={createIcon} alt="created-icon"></img>
-
-                      <p className="font-medium text-secondary/80">
-                        Created by:{' '}
-                        <span className="text-slate-dark">
-                          {epic.created_by.name}
-                        </span>
-                      </p>
+                      <div className="flex flex-col">
+                        <p className="text-[12px]">Assignee</p>
+                        <p className="font-semibold text-sm">
+                          {epic.assignee.name}
+                        </p>
+                      </div>
                     </div>
 
-                    <div className="flex gap-2 items-center">
-                      <img src={dateIcon} alt="date-icon"></img>
+                    <div className="flex justify-between items-center">
+                      <div className="flex gap-2 items-center">
+                        <img src={createIcon} alt="created-icon"></img>
 
-                      <p className="text-secondary/80 text-[11px] font-medium">
-                        {epic.deadline}
-                      </p>
+                        <p className="font-medium text-secondary/80">
+                          Created by:{' '}
+                          <span className="text-slate-dark">
+                            {epic.created_by.name}
+                          </span>
+                        </p>
+                      </div>
+
+                      <div className="flex gap-2 items-center">
+                        <img src={dateIcon} alt="date-icon"></img>
+
+                        <p className="text-secondary/80 text-[11px] font-medium">
+                          {epic.deadline}
+                        </p>
+                      </div>
                     </div>
                   </div>
                 </div>
-              </div>
-            );
-          })}
-        </div>
+              );
+            })}
+          </div>
 
-         {/* Infinite scroll sentinel (mobile only) */}
-      {isMobile && currentPage < totalPages && (
-        <div ref={loadMoreRef} className="h-1 sm:hidden" aria-hidden="true" />
-      )}
+          {/* Infinite scroll sentinel (mobile only) */}
+          {isMobile && currentPage < totalPages && (
+            <div
+              ref={loadMoreRef}
+              className="h-1 sm:hidden"
+              aria-hidden="true"
+            />
+          )}
 
-      {loadingMore && (
-        <div className="sm:hidden">
-          <Skeleton count={1} />
-        </div>
-      )}
+          {loadingMore && (
+            <div className="sm:hidden">
+              <Skeleton count={1} />
+            </div>
+          )}
 
-      {/* Pagination UI only */}
-      <Pagination
-        pageItemsCount={pageItemsCount}
-        totalItems={totalItems}
-        currentPage={currentPage}
-        totalPages={totalPages}
-        setCurrentPage={setCurrentPage}
-      />
-      {openModal && <DetailsModal epicId={epicId} modalStatus={setOpenModal} />}
+          {/* Pagination UI only */}
+          <Pagination
+            pageItemsCount={pageItemsCount}
+            totalItems={totalItems}
+            currentPage={currentPage}
+            totalPages={totalPages}
+            setCurrentPage={setCurrentPage}
+          />
+          {openModal && (
+            <DetailsModal epicId={epicId} modalStatus={setOpenModal} />
+          )}
         </>
-       
       )}
-
-     
     </div>
   );
 }

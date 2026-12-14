@@ -1,6 +1,5 @@
 import epicIcon from '../../assets/epicIcon.png';
 import copyIcon from '../../assets/copyIcon.png';
-import { formatDate } from '../../utils/Helper';
 import Select from 'react-select';
 import { toast } from 'react-toastify';
 import { useQueryClient } from '@tanstack/react-query';
@@ -59,8 +58,8 @@ export default function TaskDetails({
   return (
     <>
       <ProjectMembersLoader projectId={projectId!} />
-      <form className="flex md:max-w-4xl w-full bg-white rounded-lg">
-        <div className="flex-2 w-full p-7">
+      <form className="flex md:max-w-4xl w-full bg-white rounded-lg max-sm:flex-col max-sm:overflow-y-scroll my-9 ">
+        <div className="md:flex-2 sm:flex-1 p-7 min-w-0 ">
           {/* MOBILE HEADER */}
           <div className="flex items-center justify-between mb-4 sm:hidden ">
             <p className="text-primary font-bold w-19 text-center rounded h-5 bg-surface-high  ">
@@ -76,14 +75,14 @@ export default function TaskDetails({
           </div>
 
           <div>
-            <div className="flex items-center gap-2 mb-2">
+            <div className="flex items-center gap-2 mb-2 max-sm:hidden">
               <p className="text-primary font-bold w-19 text-center rounded h-5 bg-surface-high">
                 {task.task_id}
               </p>
               <div className="flex items-center">
                 <img src={epicIcon} />
 
-                <div className="ml-2 flex  items-center ">
+                <div className="ml-2 md:flex  items-center sm:text-sm sm:hidden  ">
                   <p>{task.epic.epic_id}</p>
 
                   <p>({task.title})</p>
@@ -94,43 +93,9 @@ export default function TaskDetails({
             <input
               defaultValue={task.title}
               onBlur={handleTitleBlur}
-              className="font-bold text-3xl mt-4 max-sm:text-2xl outline-none hover:border-b"
+              className="font-bold md:text-3xl mt-4 text-2xl outline-none hover:border-b"
               required
             />
-          </div>
-
-          <div className="mt-6 grid grid-cols-2 sm:hidden gap-3 max-sm:block ">
-            {/* Assignee */}
-            <div className="p-2 bg-surface-low flex flex-col gap-2">
-              <p className="font-bold">Assignee</p>
-              <div className="flex items-center gap-2">
-                <p className="text-sm">{task.assignee?.name || ''}</p>
-              </div>
-            </div>
-
-            {/* Due Date */}
-            <div className="p-2 bg-surface-low flex flex-col gap-1">
-              <p className="text-xs text-gray-500">Due Date</p>
-              <input
-                type="Date"
-                className="text-sm"
-                value={task.due_date?.split('T')[0]}
-                // {...register('due_date')}
-              ></input>
-            </div>
-
-            {/* Reporter */}
-            <div className="p-2 bg-surface-low flex flex-col gap-2">
-              <p className="font-bold">Reporter</p>
-              <p className="text-sm">{task.assignee?.name || ''}</p>
-            </div>
-
-            {/* Created At */}
-            <div className="p-2 bg-surface-low flex flex-col gap-1">
-              <p className="text-xs text-gray-500">Created At</p>
-              {/* <p >22 Oct 2025</p> */}
-              <p className="text-sm">{formatDate(task.created_at)}</p>
-            </div>
           </div>
 
           {/* DESCRIPTION (LAST in mobile) */}
@@ -162,7 +127,7 @@ export default function TaskDetails({
 
           {/* FOOTER */}
 
-          <div className="mt-32 flex justify-between ">
+          <div className="mt-32 md:mt-24  flex justify-between max-sm:hidden ">
             <div className="flex items-center gap-2">
               <img src={copyIcon} />
               <p className="font-bold text-secondary">Copy link</p>
@@ -178,7 +143,7 @@ export default function TaskDetails({
 
         {/* RIGHT SIDE */}
 
-        <div className="bg-slate-lighter flex-1 p-7 flex flex-col gap-7 ">
+        <div className="bg-slate-lighter max-sm:bg-white min-w-0 flex-1 p-7 flex flex-col gap-7 ">
           <div className="flex flex-col gap-5">
             <label htmlFor="status" className="font-bold text-xs">
               STATUS
