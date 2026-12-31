@@ -22,6 +22,7 @@
   --slate-light: #c3c6d6;
   --slate-lighter: #e8edff;
   --slate-grey: #64748b;
+  --slate-blue-gray: #4f5f7b;
 
   /* semantic colors */
   --success: #82f9be;
@@ -67,6 +68,7 @@
   --color-slate-light: var(--slate-light);
   --color-slate-lighter: var(--slate-lighter);
   --color-slate-grey: var(--slate-grey);
+  --color-slate-blue-gray: var(--slate-blue-gray);
   /* Semantic Colors */
   --color-success: var(--success);
   --color-success-text: var(--success-text);

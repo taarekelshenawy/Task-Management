@@ -53,11 +53,14 @@ export default function SignUp() {
     <>
       <form
         onSubmit={handleSubmit(onSubmit)}
-        className=" shadow-form flex flex-col max-w-141.75 mx-auto p-12 bg-white mt-4"
+        className=" flex flex-col max-w-141.75 mx-auto 
+         p-12  sm:bg-white mt-4 shadow-[0px_24px_48px_0px_#041B3C0F] "
       >
         <div className="text-center mb-6">
-          <h2 className="text-3xl font-bold">Create your workspace</h2>
-          <p className="text-[#4F5F7B] font-medium">
+          <h2 className="text-3xl max-sm:text-xl font-semibold">
+            Create your workspace
+          </h2>
+          <p className="text-slate-blue-gray font-normal mt-2">
             Join the editorial approach to task management.
           </p>
         </div>
@@ -65,13 +68,13 @@ export default function SignUp() {
         <div className="flex flex-col gap-6">
           {/* NAME */}
           <div className="flex flex-col gap-2">
-            <label className="text-[#4F5F7B] font-bold">Name</label>
+            <label className="text-slate-blue-gray font-bold">Name</label>
 
             <input
               {...register('data.name')}
               type="text"
-              className="bg-surface-high h-10 rounded px-3"
-              placeholder="Enter full Name"
+              className="bg-surface-high h-12 rounded px-3 font-normal"
+              placeholder="Enter your full Name"
             />
 
             {errors.data?.name && (
@@ -84,12 +87,12 @@ export default function SignUp() {
 
           {/* EMAIL */}
           <div className="flex flex-col gap-2">
-            <label className="text-[#4F5F7B] font-bold">Email</label>
+            <label className="text-slate-blue-gray font-bold">Email</label>
 
             <input
               {...register('email')}
               type="email"
-              className="bg-surface-high h-10 rounded px-3"
+              className="bg-surface-high h-12 rounded px-3"
               placeholder="yourname@company.com"
             />
 
@@ -103,14 +106,14 @@ export default function SignUp() {
 
           {/* JOB TITLE */}
           <div className="flex flex-col gap-2">
-            <label className="text-[#4F5F7B] font-bold">
+            <label className="text-slate-blue-gray font-bold">
               Job Title (Optional)
             </label>
 
             <input
               {...register('data.department')}
               type="text"
-              className="bg-surface-high h-10 rounded px-3"
+              className="bg-surface-high h-12 rounded px-3"
               placeholder="e.g. Project Manager"
             />
 
@@ -126,12 +129,12 @@ export default function SignUp() {
           <div className="flex gap-5 items-center max-sm:flex-col max-sm:items-start">
             {/* PASSWORD */}
             <div className="flex flex-col gap-2 w-full">
-              <label className="text-[#4F5F7B] font-bold">Password</label>
+              <label className="text-slate-blue-gray font-bold">Password</label>
 
               <input
                 {...register('password')}
                 type="password"
-                className="bg-surface-high w-full h-10 rounded px-3"
+                className="bg-surface-high w-full h-12 rounded px-3"
                 placeholder="enter password"
               />
 
@@ -145,14 +148,14 @@ export default function SignUp() {
 
             {/* CONFIRM PASSWORD */}
             <div className="flex flex-col gap-2 w-full">
-              <label className="text-[#4F5F7B] font-bold">
+              <label className="text-slate-blue-gray font-bold">
                 Confirm Password
               </label>
 
               <input
                 {...register('confirmPassword')}
                 type="password"
-                className="bg-surface-high h-10 rounded px-3"
+                className="bg-surface-high h-12 rounded px-3"
                 placeholder="confirm password"
               />
 
@@ -217,7 +220,7 @@ export default function SignUp() {
           {/* SUBMIT */}
           <button
             type="submit"
-            className="bg-primary text-white p-3 rounded-sm font-semibold"
+            className="bg-linear-to-r from-[#003D9B] to-[#0052CC] text-white p-3 rounded-lg font-semibold shadow-[0px_1px_2px_0px_#0000000D] cursor-pointer"
           >
             {loading ? '...loading' : 'Create Account'}
           </button>
