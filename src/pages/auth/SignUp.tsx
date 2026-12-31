@@ -7,16 +7,7 @@ import { registerFunction } from '../../services/authService';
 import { useNavigate } from 'react-router-dom';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-
-type Inputs = {
-  email: string;
-  password: string;
-  confirmPassword: string;
-  data: {
-    name: string;
-    department: string;
-  };
-};
+import type { RegisterInputs } from '../../types/auth';
 
 export default function SignUp() {
   const navigate = useNavigate();
@@ -27,13 +18,13 @@ export default function SignUp() {
     watch,
     reset,
     formState: { errors },
-  } = useForm<Inputs>({
+  } = useForm<RegisterInputs>({
     resolver: zodResolver(signUpSchema),
   });
 
   const password = watch('password') || '';
 
-  const onSubmit: SubmitHandler<Inputs> = async (data) => {
+  const onSubmit: SubmitHandler<RegisterInputs> = async (data) => {
     try {
       setLoading(true);
       await registerFunction(data);
@@ -42,7 +33,18 @@ export default function SignUp() {
       navigate('/project');
     } catch (error) {
       if (error instanceof Error) {
-        toast.error(error.message);
+        const msg = error.message.toLowerCase();
+
+        if (
+          msg.includes('failed to fetch') ||
+          msg.includes('networkerror') ||
+          msg.includes('load failed') ||
+          (error.name === 'TypeError' && msg.includes('fetch'))
+        ) {
+          toast.error(
+            'Server unreachable. Check your connection—if using Supabase',
+          );
+        }
       }
       setLoading(false);
       reset();

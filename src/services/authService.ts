@@ -1,5 +1,6 @@
 import Cookies from 'js-cookie';
 import getBaseUrl from '../utils/api';
+import type { RegisterInputs } from '../types/auth';
 
 type loginData = {
   email: string;
@@ -120,16 +121,6 @@ export const logoutFunction = () => {
   window.location.href = '/login';
 };
 
-type signUpData = {
-  email: string;
-  password: string;
-  confirmPassword: string;
-  data: {
-    name: string;
-    department: string;
-  };
-};
-
 type SignUpResponse = {
   access_token: string;
   refresh_token: string;
@@ -138,7 +129,7 @@ type SignUpResponse = {
 };
 
 export const registerFunction = async (
-  payload: signUpData,
+  payload: RegisterInputs,
 ): Promise<SignUpResponse> => {
   try {
     const response = await fetch(getBaseUrl('auth/v1/signup'), {
@@ -170,7 +161,7 @@ export const registerFunction = async (
     }
 
     return data;
-  } catch (error) {
+  } catch (error: unknown) {
     if (error instanceof Error) {
       throw error;
     }
